@@ -23,11 +23,11 @@ CLAY = HexColor("#9C4328")
 OUT = "/workspace/Resumo_Ingles_6ano.pdf"
 
 ss = getSampleStyleSheet()
-ss.add(ParagraphStyle(name="Titulo", fontName="Serif-Bold", fontSize=18, leading=22, textColor=NAVY, spaceAfter=2))
-ss.add(ParagraphStyle(name="Sub", fontName="Sans", fontSize=10, leading=13, textColor=CLAY, spaceAfter=6))
-ss.add(ParagraphStyle(name="H", fontName="Sans-Bold", fontSize=11.5, leading=14, textColor=NAVY, spaceBefore=6, spaceAfter=2))
+ss.add(ParagraphStyle(name="Titulo", fontName="Serif-Bold", fontSize=18, leading=22, textColor=black, spaceAfter=2))
+ss.add(ParagraphStyle(name="Sub", fontName="Sans", fontSize=10, leading=13, textColor=black, spaceAfter=6))
+ss.add(ParagraphStyle(name="H", fontName="Sans-Bold", fontSize=11.5, leading=14, textColor=black, spaceBefore=6, spaceAfter=2))
 ss.add(ParagraphStyle(name="P", fontName="Serif", fontSize=10.5, leading=13.6, textColor=black, alignment=TA_JUSTIFY, spaceAfter=2))
-ss.add(ParagraphStyle(name="Dica", fontName="Sans", fontSize=9.5, leading=12, textColor=CLAY, spaceBefore=1, spaceAfter=1))
+ss.add(ParagraphStyle(name="Dica", fontName="Sans", fontSize=9.5, leading=12, textColor=black, spaceBefore=1, spaceAfter=1))
 
 
 def esc(text):
@@ -36,14 +36,15 @@ def esc(text):
 
 def header_footer(canvas, doc):
     canvas.saveState()
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, A4[1] - 11 * mm, A4[0], 11 * mm, fill=1, stroke=0)
     canvas.setFillColor(white)
+    canvas.rect(0, A4[1] - 11 * mm, A4[0], 11 * mm, fill=1, stroke=0)
+    canvas.setStrokeColor(black)
+    canvas.setLineWidth(0.4)
+    canvas.line(16 * mm, A4[1] - 11 * mm, A4[0] - 16 * mm, A4[1] - 11 * mm)
+    canvas.setFillColor(black)
     canvas.setFont("Sans", 8)
     canvas.drawString(16 * mm, A4[1] - 7 * mm, "English  ·  6º ano  ·  Resumo para estudar")
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, 0, A4[0], 9 * mm, fill=1, stroke=0)
-    canvas.setFillColor(white)
+    canvas.line(16 * mm, 9 * mm, A4[0] - 16 * mm, 9 * mm)
     canvas.setFont("Sans", 8)
     canvas.drawString(16 * mm, 3.5 * mm, "Sem exercícios  ·  explicação curta")
     canvas.drawRightString(A4[0] - 16 * mm, 3.5 * mm, f"Página {doc.page}")

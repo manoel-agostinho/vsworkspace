@@ -38,10 +38,10 @@ OUT = "/workspace/Revisao_Ingles_6ano.pdf"
 
 def styles():
     ss = getSampleStyleSheet()
-    ss.add(ParagraphStyle(name="H1", fontName="Sans-Bold", fontSize=14, leading=18, textColor=NAVY, spaceBefore=2, spaceAfter=6))
-    ss.add(ParagraphStyle(name="H2", fontName="Sans-Bold", fontSize=11.5, leading=14, textColor=CLAY, spaceBefore=7, spaceAfter=3))
+    ss.add(ParagraphStyle(name="H1", fontName="Sans-Bold", fontSize=14, leading=18, textColor=black, spaceBefore=2, spaceAfter=6))
+    ss.add(ParagraphStyle(name="H2", fontName="Sans-Bold", fontSize=11.5, leading=14, textColor=black, spaceBefore=7, spaceAfter=3))
     ss.add(ParagraphStyle(name="Corpo", fontName="Serif", fontSize=10.5, leading=14, textColor=black, alignment=TA_JUSTIFY, spaceAfter=5))
-    ss.add(ParagraphStyle(name="Vocab", fontName="Sans", fontSize=9.5, leading=12.5, textColor=NAVY, spaceAfter=4))
+    ss.add(ParagraphStyle(name="Vocab", fontName="Sans", fontSize=9.5, leading=12.5, textColor=black, spaceAfter=4))
     ss.add(ParagraphStyle(name="Questao", fontName="Sans", fontSize=10, leading=13, textColor=black, spaceBefore=3, spaceAfter=2))
     ss.add(ParagraphStyle(name="Alt", fontName="Sans", fontSize=9.5, leading=12.2, textColor=black, leftIndent=12, spaceAfter=1))
     ss.add(ParagraphStyle(name="Gabarito", fontName="Sans", fontSize=9, leading=12, textColor=black, spaceAfter=3))
@@ -62,14 +62,15 @@ def P(text, style="Corpo"):
 
 def header_footer(canvas, doc):
     canvas.saveState()
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, A4[1] - 12 * mm, A4[0], 12 * mm, fill=1, stroke=0)
     canvas.setFillColor(white)
+    canvas.rect(0, A4[1] - 12 * mm, A4[0], 12 * mm, fill=1, stroke=0)
+    canvas.setStrokeColor(black)
+    canvas.setLineWidth(0.4)
+    canvas.line(16 * mm, A4[1] - 12 * mm, A4[0] - 16 * mm, A4[1] - 12 * mm)
+    canvas.setFillColor(black)
     canvas.setFont("Sans", 8)
     canvas.drawString(16 * mm, A4[1] - 7.5 * mm, "English  ·  6º ano  ·  Avaliação final")
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, 0, A4[0], 10 * mm, fill=1, stroke=0)
-    canvas.setFillColor(white)
+    canvas.line(16 * mm, 10 * mm, A4[0] - 16 * mm, 10 * mm)
     canvas.setFont("Sans", 8)
     canvas.drawString(16 * mm, 4 * mm, "Material de estudo para impressão")
     canvas.drawRightString(A4[0] - 16 * mm, 4 * mm, f"Página {doc.page}")
@@ -78,23 +79,21 @@ def header_footer(canvas, doc):
 
 def cover_page(canvas, doc):
     canvas.saveState()
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, 0, A4[0], A4[1], fill=1, stroke=0)
-    canvas.setFillColor(CLAY)
-    canvas.rect(0, A4[1] - 28 * mm, A4[0], 8 * mm, fill=1, stroke=0)
     canvas.setFillColor(white)
+    canvas.rect(0, 0, A4[0], A4[1], fill=1, stroke=0)
+    canvas.setFillColor(black)
     canvas.setFont("Sans", 10)
-    canvas.drawCentredString(A4[0] / 2, A4[1] - 23 * mm, "ENSINO FUNDAMENTAL  ·  LÍNGUA INGLESA")
+    canvas.drawCentredString(A4[0] / 2, A4[1] - 28 * mm, "ENSINO FUNDAMENTAL  ·  LÍNGUA INGLESA")
     canvas.setFont("Serif-Bold", 28)
-    canvas.drawCentredString(A4[0] / 2, A4[1] - 68 * mm, "Final review")
-    canvas.drawCentredString(A4[0] / 2, A4[1] - 82 * mm, "English")
+    canvas.drawCentredString(A4[0] / 2, A4[1] - 70 * mm, "Final review")
+    canvas.drawCentredString(A4[0] / 2, A4[1] - 84 * mm, "English")
     canvas.setFont("Sans", 13)
-    canvas.drawCentredString(A4[0] / 2, A4[1] - 100 * mm, "6º ano  ·  Avaliação final")
-    canvas.setStrokeColor(CLAY)
-    canvas.setLineWidth(1.2)
-    canvas.line(55 * mm, A4[1] - 110 * mm, A4[0] - 55 * mm, A4[1] - 110 * mm)
+    canvas.drawCentredString(A4[0] / 2, A4[1] - 102 * mm, "6º ano  ·  Avaliação final")
+    canvas.setStrokeColor(black)
+    canvas.setLineWidth(0.6)
+    canvas.line(55 * mm, A4[1] - 112 * mm, A4[0] - 55 * mm, A4[1] - 112 * mm)
     canvas.setFont("Sans", 11)
-    y = A4[1] - 126 * mm
+    y = A4[1] - 128 * mm
     for line in [
         "Theory in simple Portuguese",
         "10 exercises in each topic",
@@ -232,9 +231,9 @@ def build():
         ("FONTSIZE", (0, 0), (-1, -1), 8),
         ("ALIGN", (0, 0), (-1, -1), "CENTER"),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("GRID", (0, 0), (-1, -1), 0.3, LINE),
-        ("BACKGROUND", (0, 0), (-1, 0), CREAM),
-        ("TEXTCOLOR", (0, 0), (-1, 0), NAVY),
+        ("GRID", (0, 0), (-1, -1), 0.3, black),
+        ("BACKGROUND", (0, 0), (-1, 0), white),
+        ("TEXTCOLOR", (0, 0), (-1, 0), black),
         ("TOPPADDING", (0, 0), (-1, -1), 3),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
     ]))
