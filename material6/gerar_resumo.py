@@ -23,12 +23,12 @@ CLAY = HexColor("#9C4328")
 OUT = "/workspace/Resumo_Portugues_6ano.pdf"
 
 ss = getSampleStyleSheet()
-ss.add(ParagraphStyle(name="Titulo", fontName="Serif-Bold", fontSize=18, leading=22, textColor=NAVY, spaceAfter=2))
-ss.add(ParagraphStyle(name="Sub", fontName="Sans", fontSize=10, leading=13, textColor=CLAY, spaceAfter=8))
-ss.add(ParagraphStyle(name="H", fontName="Sans-Bold", fontSize=12, leading=15, textColor=NAVY, spaceBefore=8, spaceAfter=3))
+ss.add(ParagraphStyle(name="Titulo", fontName="Serif-Bold", fontSize=18, leading=22, textColor=black, spaceAfter=2))
+ss.add(ParagraphStyle(name="Sub", fontName="Sans", fontSize=10, leading=13, textColor=black, spaceAfter=8))
+ss.add(ParagraphStyle(name="H", fontName="Sans-Bold", fontSize=12, leading=15, textColor=black, spaceBefore=8, spaceAfter=3))
 ss.add(ParagraphStyle(name="P", fontName="Serif", fontSize=10.5, leading=14, textColor=black, alignment=TA_JUSTIFY, spaceAfter=3))
 ss.add(ParagraphStyle(name="Ex", fontName="Sans", fontSize=10, leading=13, textColor=black, leftIndent=8, spaceAfter=1))
-ss.add(ParagraphStyle(name="Dica", fontName="Sans", fontSize=9.5, leading=12.5, textColor=CLAY, spaceBefore=1, spaceAfter=2))
+ss.add(ParagraphStyle(name="Dica", fontName="Sans", fontSize=9.5, leading=12.5, textColor=black, spaceBefore=1, spaceAfter=2))
 
 
 def esc(text):
@@ -41,14 +41,15 @@ def P(text, style="P"):
 
 def header_footer(canvas, doc):
     canvas.saveState()
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, A4[1] - 11 * mm, A4[0], 11 * mm, fill=1, stroke=0)
     canvas.setFillColor(white)
+    canvas.rect(0, A4[1] - 11 * mm, A4[0], 11 * mm, fill=1, stroke=0)
+    canvas.setStrokeColor(black)
+    canvas.setLineWidth(0.4)
+    canvas.line(16 * mm, A4[1] - 11 * mm, A4[0] - 16 * mm, A4[1] - 11 * mm)
+    canvas.setFillColor(black)
     canvas.setFont("Sans", 8)
     canvas.drawString(16 * mm, A4[1] - 7 * mm, "Língua Portuguesa  ·  6º ano  ·  Resumo para estudar")
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, 0, A4[0], 9 * mm, fill=1, stroke=0)
-    canvas.setFillColor(white)
+    canvas.line(16 * mm, 9 * mm, A4[0] - 16 * mm, 9 * mm)
     canvas.setFont("Sans", 8)
     canvas.drawString(16 * mm, 3.5 * mm, "Sem exercícios  ·  explicação curta")
     canvas.drawRightString(A4[0] - 16 * mm, 3.5 * mm, f"Página {doc.page}")
@@ -56,17 +57,26 @@ def header_footer(canvas, doc):
 
 
 SECOES = [
-    ("1. Pronomes pessoais", [
-        "Pronome é a palavra que fica no lugar do nome. Em vez de repetir “Marina”, a gente diz “ela”.",
-        "Quem fala: eu, nós. Com quem se fala: tu, você, vocês. De quem se fala: ele, ela, eles, elas.",
-        "Eu, tu, ele, nós e eles costumam ser quem faz a ação ou quem está de algum jeito: Eu li. Eles chegaram. Ela está cansada.",
-        "Me, te, lhe, nos completam o verbo: O professor me chamou. Depois de palavrinhas como para, de e com, use mim, ti, ele: Este livro é para mim.",
-        "Você parece “tu”, mas o verbo fica como em ele: Você chegou cedo.",
+    ("1. Adjetivos e suas flexões", [
+        "Adjetivo é a palavra que conta como é uma pessoa, um animal ou uma coisa: menina alegre, dia frio.",
+        "O adjetivo acompanha o nome. Por isso muda com ele: menino alto, menina alta, meninos altos.",
+        "Alguns adjetivos não mudam no feminino: aluno feliz, aluna feliz.",
+        "O grau compara ou aumenta a qualidade. Tão alto quanto é igualdade. Mais alto que é superioridade. Muito alto ou altíssimo aumenta a qualidade sem comparar.",
     ], [
-        "Ela estudou.  →  ela está no lugar de uma menina.",
-        "Este caderno é para mim.  →  depois de para, não se diz “para eu”.",
-    ], "Pergunte: essa palavra faz a ação ou recebe a ação?"),
-    ("2. Sinônimos e antônimos", [
+        "as casas antigas  →  casas e antigas estão no feminino plural.",
+        "Lia é tão alta quanto Ana.  →  as duas têm a mesma altura.",
+    ], "Ache o substantivo. Depois veja se o adjetivo combina com ele."),
+    ("2. Pronomes", [
+        "Pronome fica no lugar do nome ou acompanha o nome. Em vez de repetir Marina, a gente diz ela.",
+        "Pessoais: eu, tu, ele, nós, eles. Depois de para, de e com, use mim, ti, ele: Este livro é para mim.",
+        "Demonstrativos mostram posição. Este fica perto de mim. Esse fica perto de você. Aquele fica longe dos dois.",
+        "Possessivos mostram de quem é: meu, teu, seu, nosso. Eles combinam com a coisa: meu caderno, minha mochila.",
+        "Indefinidos não dizem exatamente quem ou quanto: alguém, ninguém, algum, nenhum. Interrogativos abrem pergunta: quem, qual, quanto.",
+    ], [
+        "Este caderno é meu.  →  este mostra o que está perto; meu mostra de quem é.",
+        "Quem chegou?  →  quem abre a pergunta.",
+    ], "Veja se a palavra troca o nome, mostra posição, mostra posse, deixa algo vago ou faz pergunta."),
+    ("3. Sinônimos e antônimos", [
         "Sinônimo é palavra de sentido parecido. Antônimo é palavra de sentido contrário.",
         "Rápido e veloz são sinônimos. Entrar e sair são antônimos.",
         "Nem todo sinônimo troca em qualquer frase. Casa e lar são parecidos, mas lar lembra família e carinho.",
@@ -75,7 +85,7 @@ SECOES = [
         "A noite estava clara.  →  o contrário, aqui, é escura.",
         "O menino começou a prova.  →  começou e iniciou dizem quase a mesma coisa.",
     ], "Troque a palavra e releia. Se o sentido ficou igual, é sinônimo. Se virou o contrário, é antônimo."),
-    ("3. Homônimos e parônimos", [
+    ("4. Homônimos e parônimos", [
         "Homônimo é palavra igual, ou quase igual, com outro sentido. O contexto mostra qual sentido vale.",
         "Às vezes a escrita e o som são iguais: manga da blusa e manga, a fruta. Banco da praça e banco do dinheiro.",
         "Às vezes o som é igual e a escrita muda: cela da prisão e sela do cavalo. Conserto é arrumar. Concerto é show de música.",
@@ -85,33 +95,35 @@ SECOES = [
         "A orquestra fez um concerto.",
         "Qual é o comprimento da rua?",
     ], "Leia a frase inteira antes de escolher a palavra."),
-    ("4. Acentuação gráfica", [
+    ("5. Acentuação gráfica", [
         "Em cada palavra, uma sílaba é falada mais forte. Ela se chama sílaba tônica. Em ca-FÉ, a forte é fé. Em ja-NE-la, a forte é ne.",
         "Se a sílaba forte é a última, a palavra é oxítona: café, funil. Se é a penúltima, a de antes da última, é paroxítona: mesa, fácil. Se é a antepenúltima, a terceira de trás para frente, é proparoxítona: lâmpada, médico.",
         "Toda proparoxítona tem acento: árvore, ônibus, sábado.",
         "Oxítona ganha acento quando termina em a, e, o, em, ens: sofá, você, cipó, também, parabéns. Caju e funil não ganham esse acento.",
         "Paroxítona ganha acento em alguns finais, como l, r, ão e duas vogais juntas: fácil, açúcar, órgão, história.",
+        "Ditongo é quando duas vogais ficam na mesma sílaba: pai, céu. Hiato é quando cada vogal fica numa sílaba: sa-í-da. O i e o u tônicos sozinhos na sílaba levam acento: saída, baú. Depois da reforma, voo e enjoo ficam sem acento.",
     ], [
         "café  →  oxítona com acento.",
         "mesa  →  paroxítona sem acento.",
         "lâmpada  →  proparoxítona, sempre com acento.",
     ], "Primeiro ache a sílaba forte. Depois veja o final da palavra."),
-    ("5. Verbos regulares e irregulares", [
-        "Verbo é a palavra que mostra ação, estado ou acontecimento: correr, estar, chover.",
-        "O verbo no dicionário termina em ar, er ou ir: cantar, vender, partir.",
-        "Verbo regular segue um modelo. O começo da palavra fica igual e só o final muda: eu canto, tu cantas, ele canta.",
-        "Verbo irregular muda de um jeito próprio e precisa ser decorado: fazer vira eu faço. Pedir vira eu peço. Trazer vira eu trago.",
-        "Ser e ir mudam muito: eu sou, eu fui, eu era. Eu vou, eu fui, eu ia.",
+    ("6. Verbo: pessoa, número, modos e formas nominais", [
+        "Verbo mostra ação, estado ou acontecimento. Ele muda conforme quem faz: eu canto, nós cantamos. Isso é pessoa e número.",
+        "Há três modos. Indicativo conta um fato como certo: Eu estudo. Subjuntivo mostra dúvida ou desejo: Talvez eu estude. Imperativo dá ordem ou pedido: Estude agora.",
+        "As formas nominais não se conjugam como eu, tu, ele. Infinitivo é o nome do verbo: cantar. Gerúndio mostra ação acontecendo: cantando. Particípio mostra ação terminada: cantado. O particípio de fazer é feito.",
+        "Verbo regular segue um modelo: eu canto, tu cantas. Verbo irregular muda: fazer vira eu faço. Ser e ir mudam muito: eu sou, eu fui.",
     ], [
-        "estudar  →  eu estudo. O começo estud- continua. É regular.",
-        "fazer  →  eu faço. A forma mudou. É irregular.",
-    ], "Compare com cantar, vender ou partir. Se não seguir o modelo, o verbo é irregular."),
-    ("6. Tempos do modo indicativo", [
+        "nós cantamos  →  primeira pessoa do plural.",
+        "Talvez ela chegue.  →  subjuntivo, porque não é certeza.",
+        "Feche a porta.  →  imperativo, porque é ordem.",
+    ], "Pergunte: é certeza, dúvida ou ordem? Se o verbo não está numa pessoa, veja se termina em ar, er, ir, ndo, ado ou ido."),
+    ("7. Tempos do modo indicativo", [
         "O indicativo conta um fato como certo: Eu estudo. Ontem choveu. Amanhã viajarei.",
         "Presente: acontece agora ou sempre. Agora eu leio. O Sol nasce todo dia.",
         "Pretérito é o passado. Perfeito: a ação acabou. Ontem eu estudei. Imperfeito: a ação era costume ou continuava. Quando eu era criança, eu brincava na rua.",
         "Mais-que-perfeito: uma ação do passado aconteceu antes de outra. Quando cheguei, a aula já tinha começado.",
         "Futuro do presente: ainda vai acontecer. Amanhã eu viajarei. Futuro do pretérito: aconteceria, muitas vezes numa hipótese. Se eu pudesse, eu viajaria.",
+        "O tempo também muda o jeito de contar. O perfeito faz a história andar, porque a ação acabou. O imperfeito mostra costume ou o que estava acontecendo.",
     ], [
         "estudo  →  presente.",
         "estudei  →  passado que terminou.",
@@ -119,27 +131,46 @@ SECOES = [
         "estudarei  →  futuro.",
         "estudaria  →  futuro de uma hipótese.",
     ], "Procure palavras como agora, ontem, quando eu era, amanhã e se."),
-    ("7. Período simples e composto", [
+    ("8. Frase, oração, período e determinantes", [
         "Frase é um recado com sentido completo. Pode ter verbo ou não. Silêncio! é frase.",
-        "Oração é a frase que tem verbo. Período é a frase com verbo, fechada por ponto, interrogação ou exclamação.",
-        "Período simples tem um só verbo, ou uma locução verbal. Locução é um grupo que vale como um verbo só: vou estudar, tinha chegado.",
-        "Período composto tem dois ou mais verbos: A menina leu o livro e resumiu a história.",
-        "Vírgula não cria verbo novo. “Maria, minha amiga, chegou cedo” continua simples, porque só há o verbo chegou.",
+        "Oração é a parte que se organiza em volta de um verbo. Período é uma ou mais orações, fechadas por ponto, interrogação ou exclamação.",
+        "Período simples tem um só verbo, ou uma locução verbal: vou estudar. Período composto tem dois ou mais verbos.",
+        "Determinante é a palavra que acompanha o substantivo. Artigo: o livro, um livro. Numeral: dois livros. Adjetivo: livro novo. Pronome: este livro, meu livro, algum livro.",
+        "Essas palavras combinam com o nome: os dois cadernos novos.",
     ], [
         "O cachorro dormiu.  →  um verbo. Período simples.",
-        "O cachorro latiu e correu.  →  dois verbos. Período composto.",
-    ], "Conte os verbos. Um verbo: simples. Dois ou mais: composto."),
-    ("8. Pontuação", [
+        "estes três livros antigos  →  estes, três e antigos acompanham livros.",
+    ], "Para achar a oração, procure o verbo. Para achar o determinante, veja o que está junto do substantivo."),
+    ("9. Pontuação", [
         "A pontuação ajuda a ler no ritmo certo e a entender a frase.",
         "Vírgula marca pausa curta. Separa lista: Comprei lápis, caderno e borracha. Separa o chamado: Ana, venha cá. Não separe o sujeito do verbo: A menina correu.",
         "Dois-pontos avisam o que vem depois: uma lista, uma explicação ou uma fala. A professora disse: abram o caderno.",
         "Travessão marca a fala no diálogo, no começo da linha: — Já abrimos.",
         "Ponto de exclamação mostra emoção, susto, ordem ou pedido: Que alegria! Cuidado! Socorro! Frase só de informação termina com ponto final.",
+        "Quando duas orações independentes ficam lado a lado, a vírgula pode separá-las, mesmo sem e ou mas: Cheguei, abri a janela, olhei a rua.",
     ], [
         "João, feche a porta.",
         "Leve três coisas: lápis, borracha e régua.",
         "— Posso entrar? — perguntou Lia.",
     ], "Leia em voz alta. A pausa, a fala e a emoção mostram qual sinal usar."),
+    ("10. Período composto por coordenação", [
+        "Na coordenação, cada oração tem sentido sozinha. Uma não depende da outra: A menina leu e resumiu a história.",
+        "Se não há palavrinha de ligação, a oração é assindética. A vírgula pode separar: Cheguei, abri a porta.",
+        "Se há conjunção, a oração é sindética. E soma. Mas opõe. Ou indica escolha. Logo mostra conclusão.",
+        "Não confunda com a oração que depende da outra: Saí quando a chuva parou. Aqui, quando marca uma oração que completa a outra.",
+    ], [
+        "Estudei, mas ainda tenho dúvida.  →  mas opõe as duas ideias.",
+        "Cheguei, sentei, abri o livro.  →  orações sem conjunção, separadas por vírgula.",
+    ], "Separe os verbos. Se cada oração pode ficar sozinha, o período é coordenado."),
+    ("11. Discurso direto, discurso indireto e coesão", [
+        "Para o texto não repetir o mesmo nome, use pronome: Marina chegou. Ela sentou. Ela retoma Marina.",
+        "Sinônimo também ajuda: o cachorro, o animal. A frase continua falando do mesmo ser.",
+        "Discurso direto repete a fala do personagem. Costuma ter dois-pontos e travessão: Paulo disse: — Chegarei cedo.",
+        "Discurso indireto é o narrador contando a fala. Não usa travessão e muda a pessoa e o tempo: Paulo disse que chegaria cedo.",
+    ], [
+        "Lia disse: — Estou cansada.  →  discurso direto.",
+        "Lia disse que estava cansada.  →  discurso indireto.",
+    ], "Se a fala aparece como foi dita, é direto. Se o narrador conta a fala, é indireto."),
 ]
 
 
@@ -154,7 +185,7 @@ def build():
     story = [
         Paragraph("Resumo de Português", ss["Titulo"]),
         Paragraph("6º ano  ·  para ler e lembrar antes da prova", ss["Sub"]),
-        P("Este resumo explica, com palavras simples, os oito assuntos da revisão. Não há exercícios. Leia um assunto por vez e observe os exemplos."),
+        P("Este resumo explica, com palavras simples, os assuntos da avaliação. Não há exercícios. Leia um assunto por vez e observe os exemplos."),
     ]
     for titulo, paragrafos, exemplos, dica in SECOES:
         bloco = [Paragraph(esc(titulo), ss["H"])]

@@ -43,8 +43,8 @@ IMG = "/workspace/material6/dialogo_pontuacao.png"
 
 def styles():
     ss = getSampleStyleSheet()
-    ss.add(ParagraphStyle(name="H1", fontName="Sans-Bold", fontSize=15, leading=19, textColor=NAVY, spaceBefore=4, spaceAfter=8))
-    ss.add(ParagraphStyle(name="H2", fontName="Sans-Bold", fontSize=12, leading=15, textColor=CLAY, spaceBefore=8, spaceAfter=4))
+    ss.add(ParagraphStyle(name="H1", fontName="Sans-Bold", fontSize=15, leading=19, textColor=black, spaceBefore=4, spaceAfter=8))
+    ss.add(ParagraphStyle(name="H2", fontName="Sans-Bold", fontSize=12, leading=15, textColor=black, spaceBefore=8, spaceAfter=4))
     ss.add(ParagraphStyle(name="Corpo", fontName="Serif", fontSize=10.5, leading=14.2, textColor=black, alignment=TA_JUSTIFY, spaceAfter=6))
     ss.add(ParagraphStyle(name="TextoBox", fontName="Serif-Italic", fontSize=10.5, leading=14, textColor=black, alignment=TA_LEFT, spaceAfter=4))
     ss.add(ParagraphStyle(name="Questao", fontName="Sans", fontSize=10, leading=13.2, textColor=black, spaceBefore=3, spaceAfter=2))
@@ -64,14 +64,15 @@ def esc(text):
 
 def header_footer(canvas, doc):
     canvas.saveState()
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, A4[1] - 12 * mm, A4[0], 12 * mm, fill=1, stroke=0)
     canvas.setFillColor(white)
+    canvas.rect(0, A4[1] - 12 * mm, A4[0], 12 * mm, fill=1, stroke=0)
+    canvas.setStrokeColor(black)
+    canvas.setLineWidth(0.4)
+    canvas.line(16 * mm, A4[1] - 12 * mm, A4[0] - 16 * mm, A4[1] - 12 * mm)
+    canvas.setFillColor(black)
     canvas.setFont("Sans", 8)
     canvas.drawString(16 * mm, A4[1] - 7.5 * mm, "Língua Portuguesa  ·  6º ano  ·  Revisão geral")
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, 0, A4[0], 10 * mm, fill=1, stroke=0)
-    canvas.setFillColor(white)
+    canvas.line(16 * mm, 10 * mm, A4[0] - 16 * mm, 10 * mm)
     canvas.setFont("Sans", 8)
     canvas.drawString(16 * mm, 4 * mm, "Material de estudo para impressão")
     canvas.drawRightString(A4[0] - 16 * mm, 4 * mm, f"Página {doc.page}")
@@ -80,20 +81,18 @@ def header_footer(canvas, doc):
 
 def cover_page(canvas, doc):
     canvas.saveState()
-    canvas.setFillColor(NAVY)
-    canvas.rect(0, 0, A4[0], A4[1], fill=1, stroke=0)
-    canvas.setFillColor(CLAY)
-    canvas.rect(0, A4[1] - 28 * mm, A4[0], 8 * mm, fill=1, stroke=0)
     canvas.setFillColor(white)
+    canvas.rect(0, 0, A4[0], A4[1], fill=1, stroke=0)
+    canvas.setFillColor(black)
     canvas.setFont("Sans", 10)
-    canvas.drawCentredString(A4[0] / 2, A4[1] - 23 * mm, "ENSINO FUNDAMENTAL  ·  LÍNGUA PORTUGUESA")
+    canvas.drawCentredString(A4[0] / 2, A4[1] - 28 * mm, "ENSINO FUNDAMENTAL  ·  LÍNGUA PORTUGUESA")
     canvas.setFont("Serif-Bold", 28)
     canvas.drawCentredString(A4[0] / 2, A4[1] - 70 * mm, "Revisão geral")
     canvas.drawCentredString(A4[0] / 2, A4[1] - 84 * mm, "de gramática")
     canvas.setFont("Sans", 13)
     canvas.drawCentredString(A4[0] / 2, A4[1] - 102 * mm, "6º ano")
-    canvas.setStrokeColor(CLAY)
-    canvas.setLineWidth(1.2)
+    canvas.setStrokeColor(black)
+    canvas.setLineWidth(0.6)
     canvas.line(55 * mm, A4[1] - 112 * mm, A4[0] - 55 * mm, A4[1] - 112 * mm)
     canvas.setFont("Sans", 11)
     y = A4[1] - 128 * mm
@@ -157,19 +156,24 @@ def build():
     story.append(P("Assuntos", "H2"))
     for i, assunto in enumerate(ASSUNTOS, 1):
         story.append(P(f"{i}. {esc(assunto['titulo'].split('. ', 1)[-1])} — 20 exercícios", "Sumario"))
-    story.append(P("9. Simulado final — 200 questões", "Sumario"))
-    story.append(P("10. Gabaritos comentados e folha de respostas", "Sumario"))
+    n = len(ASSUNTOS)
+    story.append(P(f"{n + 1}. Simulado final — 200 questões", "Sumario"))
+    story.append(P(f"{n + 2}. Gabaritos comentados e folha de respostas", "Sumario"))
 
     story.append(P("Dicas para a prova", "H2"))
     for dica in [
+        "O adjetivo combina com o substantivo em gênero e número.",
         "Pronome reto costuma ser sujeito. Depois de preposição, use a forma tônica: para mim.",
+        "Este fica perto de quem fala. Esse fica perto de quem ouve. Aquele fica longe dos dois.",
         "Sinônimo mantém o sentido. Antônimo inverte o sentido. Releia a frase depois da troca.",
         "Homônimo pode ter a mesma escrita ou o mesmo som. Parônimo é só parecido.",
-        "Ache a sílaba tônica antes de aplicar a regra de acento.",
-        "Verbo regular conserva o radical. Verbo irregular precisa ser conferido na conjugação.",
-        "No indicativo, separe presente, passado concluído, passado habitual e os dois futuros.",
+        "Ache a sílaba tônica antes de aplicar a regra de acento. No hiato, as vogais ficam em sílabas diferentes.",
+        "Indicativo marca certeza. Subjuntivo marca dúvida ou desejo. Imperativo marca ordem ou pedido.",
+        "Infinitivo nomeia a ação. Gerúndio termina em -ndo. Particípio regular termina em -ado ou -ido.",
         "Conte verbos e locuções verbais. A locução conta como uma só oração.",
+        "Na coordenação, as orações são independentes. Sem conectivo, a vírgula pode separá-las.",
         "A vírgula não separa sujeito e verbo na ordem direta. O travessão marca a fala.",
+        "Discurso direto reproduz a fala. Discurso indireto relata a fala e muda pessoa e tempo.",
     ]:
         story.append(P("•  " + esc(dica), "Sumario"))
 
@@ -260,8 +264,8 @@ def build():
         ("ALIGN", (0, 0), (-1, -1), "CENTER"),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("GRID", (0, 0), (-1, -1), 0.3, LINE),
-        ("BACKGROUND", (0, 0), (-1, 0), CREAM),
-        ("TEXTCOLOR", (0, 0), (-1, 0), NAVY),
+        ("BACKGROUND", (0, 0), (-1, 0), white),
+        ("TEXTCOLOR", (0, 0), (-1, 0), black),
         ("TOPPADDING", (0, 0), (-1, -1), 2),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
         ("LEFTPADDING", (0, 0), (-1, -1), 1),
